@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .table-container {
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th {
+            background-color: #4472C4;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #375A8F;
+        }
+        td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        .route-header {
+            background-color: #6BA3D9;
+            color: white;
+            font-weight: bold;
+        }
+        tr.route-header:nth-child(even),
+        tr.route-header:nth-child(odd) {
+            background-color: #6BA3D9 !important;
+        }
+        .metric-label {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.9em;
+        }
+        .metric-value {
+            color: #555;
+            font-size: 0.9em;
+        }
+        .route-path {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #0066cc;
+            word-break: break-word;
+        }
+        .summary {
+            background-color: #E7E6E6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tabla Comparativa de Estrategias de Búsqueda en Grafo Rumanía</h1>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Amplitud (BFS)</th>
+                    <th>Profundidad (DFS)</th>
+                    <th>Ramificación y Acotación</th>
+                    <th>Ramificación y Acotación con Subestimación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="route-header">
+                    <td>1</td>
+                    <td>Arad (A)</td>
+                    <td>Bucarest (B)</td>
+                    <td colspan="4"></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" style="text-align: center; vertical-align: middle;">1</td>
+                    <td rowspan="4"></td>
+                    <td rowspan="4"></td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">21</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">18</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">31</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">16</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">16</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">10</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">24</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">6</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">450</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">733</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">418</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">418</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.004266s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label"> Tiempo:</div>
+                        <div class="metric-value">0.000996s</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">A → S → F → B</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">A → T → L → M → D → C → P → B</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">A → S → R → P → B</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">A → S → R → P → B</div>
+                    </td>
+                </tr>
+
+                <tr class="route-header">
+                    <td>2</td>
+                    <td>Oradea (O)</td>
+                    <td>Eforie (E)</td>
+                    <td colspan="4"></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" style="text-align: center; vertical-align: middle;">2</td>
+                    <td rowspan="4"></td>
+                    <td rowspan="4"></td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">45</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">41</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">43</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">32</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">43</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">31</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">40</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">15</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">730</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">698</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">698</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">698</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000999s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label"> Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">O → S → F → B → U → H → E</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">O → S → R → P → B → U → H → E</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">O → S → R → P → B → U → H → E</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">O → S → R → P → B → U → H → E</div>
+                    </td>
+                </tr>
+
+                <tr class="route-header">
+                    <td>3</td>
+                    <td>Giurgiu (G)</td>
+                    <td>Zerind (Z)</td>
+                    <td colspan="4"></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" style="text-align: center; vertical-align: middle;">3</td>
+                    <td rowspan="4"></td>
+                    <td rowspan="4"></td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">41</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">32</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">41</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">26</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">34</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">21</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">34</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">12</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">615</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">1284</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">583</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">583</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000999s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label"> Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">G → B → F → S → A → Z</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">G → B → F → S → R → P → C → D → M → L → T → A → Z</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">G → B → P → R → S → A → Z</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">G → B → P → R → S → A → Z</div>
+                    </td>
+                </tr>
+
+                <tr class="route-header">
+                    <td>4</td>
+                    <td>Neamt (N)</td>
+                    <td>Dobreta (D)</td>
+                    <td colspan="4"></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" style="text-align: center; vertical-align: middle;">4</td>
+                    <td rowspan="4"></td>
+                    <td rowspan="4"></td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">32</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">31</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">32</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">23</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">26</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">19</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">26</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">12</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">765</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">1151</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">765</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">765</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label"> Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">N → I → V → U → B → P → C → D</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">N → I → V → U → B → F → S → R → P → C → D</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">N → I → V → U → B → P → C → D</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">N → I → V → U → B → P → C → D</div>
+                    </td>
+                </tr>
+
+                <tr class="route-header">
+                    <td>5</td>
+                    <td>Mehadia (M)</td>
+                    <td>Fagaras (F)</td>
+                    <td colspan="4"></td>
+                </tr>
+                <tr>
+                    <td rowspan="4" style="text-align: center; vertical-align: middle;">5</td>
+                    <td rowspan="4"></td>
+                    <td rowspan="4"></td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">31</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">29</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">36</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Generados:</div>
+                        <div class="metric-value">25</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">23</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">18</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">27</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Visitados:</div>
+                        <div class="metric-value">14</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">520</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">928</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">520</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Costo:</div>
+                        <div class="metric-value">520</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Tiempo:</div>
+                        <div class="metric-value">0.000000s</div>
+                    </td>
+                    <td>
+                        <div class="metric-label"> Tiempo:</div>
+                        <div class="metric-value">0.001001s</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">M → D → C → R → S → F</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">M → L → T → A → S → R → P → B → F</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">M → D → C → R → S → F</div>
+                    </td>
+                    <td>
+                        <div class="metric-label">Ruta:</div>
+                        <div class="route-path">M → D → C → R → S → F</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
